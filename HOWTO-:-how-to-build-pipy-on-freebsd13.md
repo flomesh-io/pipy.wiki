@@ -1,7 +1,7 @@
 A quick guide on how to build pipy on freebsd 13. It works on my freebsd-arm64, running on UTM VM on MacBook Pro M1:
 
 1. clone pipy source code : git clone https://github.com/flomesh-io/pipy.git
-2. install cmake and clang : pkg install cmake clang
+2. install cmake and gcc : pkg install cmake gcc
 3. make build directory : cd pipy ; mkdir build ; cd build
 4. cmake -DPIPY_GUI=OFF -DPIPY_TUTORIAL=OFF -DCMAKE_BUILD_TYPE=Release ..
 5. make
@@ -13,7 +13,7 @@ Put it all together:
 cd ~
 git clone https://github.com/flomesh-io/pipy.git
 pkg install cmake
-pkg install clang
+pkg install gcc
 cd pipy
 mkdir build
 cd build
