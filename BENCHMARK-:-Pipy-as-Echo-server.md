@@ -95,7 +95,7 @@ We focus on four main metrics: `Throughput QPS`, `Latency`, `CPU usage`, and `me
  | 5          |ubuntu21-arm64 | wrk    | http-echo       | 94579|    0.94ms   |    396.8%|     1023%|           |     12.7M| 107%|
  | 6          |ubuntu21-arm64 | wrk    | pipy            |218539|    0.45ms   |    111.9%|      137%|           |      9.3M| 100%|
  | 7          |ubuntu21-arm64 | fortio | nginx           |      |   1.449ms   |    238.5%|    334.7%|     535.7%|      6.5M|  29%|
- | 8          |ubuntu21-arm64 | fprtio | http-echo       |      |   0.633ms   |    240.1%|    311.6%|     471.9%|     11.4M|  15%|
+ | 8          |ubuntu21-arm64 | fortio | http-echo       |      |   0.633ms   |    240.1%|    311.6%|     471.9%|     11.4M|  15%|
  | 9          |ubuntu21-arm64 | fortio | pipy            |      |   1.851ms   |    189.7%|    269.1%|     414.2%|      9.6M|  33%|
  | 10         |freebsd13-arm64| ab     | nginx           | 93680|             |          |          |           |      7.5M|  59%|
  | 11         |freebsd13-arm64| ab     | http-echo       | 61230|             |          |          |           |       13M| 106%|
@@ -104,7 +104,7 @@ We focus on four main metrics: `Throughput QPS`, `Latency`, `CPU usage`, and `me
  | 14         |freebsd13-arm64| wrk    | http-echo       |134889|     645us   |      142%|      213%|           |       13M| 136%|
  | 15         |freebsd13-arm64| wrk    | pipy            |281176|     350us   |      108%|      122%|           |      9.5M|  85%|
  | 16         |freebsd13-arm64| fortio | nginx           |      |     507us   |      178%|      195%|     356.4%|      6.5M| 5.5%|
- | 17         |freebsd13-arm64| fprtio | http-echo       |      |     527us   |      178%|      336%|     378.7%|       13M|  11%|
+ | 17         |freebsd13-arm64| fortio | http-echo       |      |     527us   |      178%|      336%|     378.7%|       13M|  11%|
  | 18         |freebsd13-arm64| fortio | pipy            |      |     506us   |      178%|    195.8%|     342.9%|      9.5M| 3.7%|
  
 # Appendix : Test Records
