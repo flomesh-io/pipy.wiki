@@ -16,7 +16,7 @@ To run these tests, we use same server and test cases to run each tool independe
 We use three testing tools:
 
  * __ab__ (Apache Bench), ab is used to test HTTP short-lived connections, that is, one request each connection. `ab -c100 -n1000000 URL`
- * __wrk__ (https://github.com/wg/wrk), wrk is used to test long-lived HTTP connections, i.e. multiple request on each connection; wrk is also used to test the performance metrics of the server in the "extreme condition" (100% CPU usage). `wrk -c100 -t1 -n20 --latency URL`
+ * __wrk__ (https://github.com/wg/wrk), wrk is used to test long-lived HTTP connections, i.e. multiple request on each connection; wrk is also used to test the performance metrics of the server in the "extreme condition" (100% CPU usage). `wrk -c100 -t1 -d20 --latency URL`
  * __fortio__ (https://github.com/fortio/fortio), fortio is used to test the latency at the specified qps. `fortio load -c 100 -n 1000000 --qps 10000 URL` 
 
 We run the test tool and the server in the same virtual machine, communicating via `127.0.0.1`, mainly to avoid the influence of the physical network on the results, because the subject of our test is only the "software".
