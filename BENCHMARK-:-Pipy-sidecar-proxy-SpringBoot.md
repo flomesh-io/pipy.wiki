@@ -1,35 +1,52 @@
-BENCHMARK：Pipy as proxy for SpringBoot REST service
-In this test, we used Pipy as a sidecar proxy for the SpringBoot REST service. Both proxy and Springboot service are deployed on same node and communicate via localhost.
+---
+BENCHMARK : Pipy as proxy for SpringBoot REST service
+---
+
+# BENCHMARK：Pipy as proxy for SpringBoot REST service
+
+In this test, we used [Pipy](https://flomesh.io) as a sidecar proxy for the SpringBoot REST service. Both proxy and Springboot service are deployed on same node and communicate via localhost.
 
 We chose SpringBoot REST as the test target mainly because SpringBoot is one of the major player in Java based REST development stack. SpringBoot REST services comes along with several webserver options like Tomcat and Undertow. In this test we have chosen the default configuration of Tomcat as backend web server for service.
 
 We have used same set of load testing tools
+## Benchmark platform and procedure
 
-Benchmark platform and procedure
-We used spring-helloworld sample as a simple Hello World service, compiled with OpenJDK11
+We used [spring-helloworld sample](https://github.com/flomesh-io/spring-helloworld) as a simple *Hello World* service, compiled with **OpenJDK11**
+### Load Test Tools
 
-Load Test Tools
 We use three testing tools:
 
-ab (Apache Bench), ab is used to test HTTP short-lived connections, that is, one request each connection.
-wrk (https://github.com/wg/wrk), wrk is used to test long-lived HTTP connections, i.e. multiple request on each connection.
-fortio (https://github.com/fortio/fortio), fortio is used to test the latency at the specified qps.
-We run the test tool and the server in the same virtual machine, communicating via 127.0.0.1, mainly to avoid the influence of the physical network on the results, because the subject of our test is only the "software".
+ * __ab__ (Apache Bench), ab is used to test HTTP short-lived connections, that is, one request each connection. 
+ * __wrk__ (https://github.com/wg/wrk), wrk is used to test long-lived HTTP connections, i.e. multiple request on each connection.
+ * __fortio__ (https://github.com/fortio/fortio), fortio is used to test the latency at the specified qps.
 
-Hardware
+We run the test tool and the server in the same virtual machine, communicating via `127.0.0.1`, mainly to avoid the influence of the physical network on the results, because the subject of our test is only the "software".
+## Hardware
+
 We used a virtual machine with 4 vcpus and 4G RAM.
+## OS
 
-OS
-We ran this test on Ubuntu21 Server ARM64 Edition
+We ran this test on `Ubuntu21 Server ARM64 Edition`
 
-Test execution
-ab
+## Test execution
+
+### `ab`
+~~~~bash
 ab -c100 -n300000 -l URL
-wrk：
+~~~~
+
+### `wrk`：
+~~~~bash
 wrk -c100 -t1 -d20 --latency URL
-fortio
+~~~~
+
+### `fortio`
+~~~~bash
 fortio load -c 100 -n 300000 -qps 0 URL
-Java code compilation & run
+~~~~
+
+### `Java code compilation & run`
+~~~~bash
 root@ubuntu21-arm64:~/spring-helloworld# git clone https://github.com/flomesh-io/spring-helloworld.git
 root@ubuntu21-arm64:~/spring-helloworld# cd spring-helloworld
 root@ubuntu21-arm64:~/spring-helloworld# mvn -DSkipTest clean package install
@@ -55,13 +72,17 @@ root@ubuntu21-arm64:~/spring-helloworld# java -jar target/spring-helloworld-0.0.
 2022-03-29 13:07:16.760  INFO 3544 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
 2022-03-29 13:07:16.761  INFO 3544 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
 2022-03-29 13:07:16.761  INFO 3544 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
-Test Scope
-In the test, we compared the difference between the test tool accessing SpringBoot directly and through pipy proxy, and observed the QPS and Letency indicators. Pipy proxy script we used is one from Pipy tutorials tutorial/03-proxy/proxy.js.
+~~~~
 
-SpringBoot service listening on port 8080
-Pipy proxy listening on port 8000 and configured to forward traffic to SpringBoot service listening on port 8080.
+## Test Scope
+In the test, we compared the difference between the test tool accessing SpringBoot directly and through pipy proxy, and observed the QPS and Letency indicators. Pipy proxy script we used is one from Pipy tutorials `tutorial/03-proxy/proxy.js`.
+
+* SpringBoot service listening on port 8080
+* Pipy proxy listening on port 8000 and configured to forward traffic to SpringBoot service listening on port 8080.
+
 The Pipy PipyJS code is as follows:
 
+~~~~javascript
 pipy()
 
 .listen(8000)
@@ -72,21 +93,30 @@ pipy()
 
 .pipeline('connection')
   .connect('localhost:8080')
-Test Report
-#	OS	Client	Mode	QPS	Latency P50	P90	P99	P99.9
-1	ubuntu	ab	springboot	46102				
-2	ubuntu	ab	pipy-->springboot	50303				
-3	ubuntu	wrk	springboot	71840	1.30ms	2.04ms	4.27ms	
-4	ubuntu	wrk	pipy-->springboot	73055	1.35ms	2.09ms	2.49ms	
-5	ubuntu	fortio	springboot	62249	0.0015217	0.00293947	0.00428543	0.00777612
-6	ubuntu	fortio	pipy-->springboot	69233	0.0014350	0.00249741	0.00296226	0.00362949
-Observation
+~~~~
+
+## Test Report
+
+| # | OS    | Client | Mode              | QPS   | Latency P50 | P90      | P99      | P99.9    |
+|---|-------|--------|-------------------|-------|-------------|----------|----------|----------|
+| 1 |ubuntu | ab     | springboot        | 46102 |             |          |          |          |
+| 2 |ubuntu | ab     | pipy-->springboot | 50303 |             |          |          |          |
+| 3 |ubuntu | wrk    | springboot        | 71840 |       1.30ms|    2.04ms|    4.27ms|          |
+| 4 |ubuntu | wrk    | pipy-->springboot | 73055 |       1.35ms|    2.09ms|    2.49ms|          |
+| 5 |ubuntu | fortio | springboot        | 62249 |    0.0015217|0.00293947|0.00428543|0.00777612|
+| 6 |ubuntu | fortio | pipy-->springboot | 69233 |    0.0014350|0.00249741|0.00296226|0.00362949|
+
+### Observation
+
 From the test results, we observed: Accessing Springboot service via Pipy proxy results in higher QPS and lower latency as compared to directly accessing the SpringBoot service. In simple words, adding proxy in front of SpringBoot helps in decreasing the latency. This sounds strange, but our initial investigation reveals that Pipy handling of connection help improve this performance.
 
 If readers are interested in further analysis, please feel free to share your findings or contact us to initiate a discussion to further discuss the internal details of Pipy proxy.
 
-Appendix : Test Records
-Test Case 1 , ubuntu / ab / springboot
+# Appendix : Test Records
+
+## Test Case 1 , ubuntu / ab / springboot
+
+~~~~bash
 root@ubuntu21-arm64:~# ab -c100 -n300000 -l http://127.0.0.1:8080/
 This is ApacheBench, Version 2.3 <$Revision: 1879490 $>
 Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
@@ -143,7 +173,11 @@ Percentage of the requests served within a certain time (ms)
   98%      5
   99%      5
  100%     20 (longest request)
-Test Case 2 , ubuntu / ab / pipy-->springboot
+~~~~
+
+## Test Case 2 , ubuntu / ab / pipy-->springboot
+
+~~~~bash
 root@ubuntu21-arm64:~# ab -c100 -n300000 -l http://127.0.0.1:8000/
 This is ApacheBench, Version 2.3 <$Revision: 1879490 $>
 Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
@@ -198,7 +232,11 @@ Percentage of the requests served within a certain time (ms)
   98%      2
   99%      3
  100%     10 (longest request)
-Test Case 3 , ubuntu / wrk / springboot
+~~~~
+
+## Test Case 3 , ubuntu / wrk / springboot
+
+~~~~bash
 root@ubuntu21-arm64:~# wrk -c100 -t1 -d20 --latency http://127.0.0.1:8080/
 Running 20s test @ http://127.0.0.1:8080/
   1 threads and 100 connections
@@ -213,7 +251,11 @@ Running 20s test @ http://127.0.0.1:8080/
   1437268 requests in 20.01s, 171.60MB read
 Requests/sec:  71840.38
 Transfer/sec:      8.58MB
-Test Case 4 , ubuntu / wrk / pipy-->springboot
+~~~~
+
+## Test Case 4 , ubuntu / wrk / pipy-->springboot
+
+~~~~bash
 root@ubuntu21-arm64:~# wrk -c100 -t1 -d20 --latency http://127.0.0.1:8000/
 Running 20s test @ http://127.0.0.1:8000/
   1 threads and 100 connections
@@ -228,7 +270,12 @@ Running 20s test @ http://127.0.0.1:8000/
   1461547 requests in 20.01s, 147.77MB read
 Requests/sec:  73055.35
 Transfer/sec:      7.39MB
-Test Case 5 , ubuntu / fortio / springboot
+~~~~
+
+
+## Test Case 5 , ubuntu / fortio / springboot
+
+~~~~bash
 root@ubuntu21-arm64:~# fortio load -c 100 -n 300000 -qps 0 http://127.0.0.1:8080/
 Fortio 1.22.0 running at 0 queries per second, 4->4 procs, for 300000 calls: http://127.0.0.1:8080/
 14:37:01 I httprunner.go:87> Starting http test for http://127.0.0.1:8080/ with 100 threads at -1.0 qps and parallel warmup
@@ -268,7 +315,11 @@ Code 200 : 300000 (100.0 %)
 Response Header Sizes : count 300000 avg 114.19 +/- 1.89 min 114 max 133 sum 34257000
 Response Body/Total Sizes : count 300000 avg 125.19 +/- 1.89 min 125 max 144 sum 37557000
 All done 300000 calls (plus 0 warmup) 1.594 ms avg, 62249.3 qps
-Test Case 6 , ubuntu / fortio / pipy-->springboot
+~~~~
+
+## Test Case 6 , ubuntu / fortio / pipy-->springboot
+
+~~~~bash
 root@ubuntu21-arm64:~# fortio load -c 100 -n 300000 -qps 0 http://127.0.0.1:8000/
 Fortio 1.22.0 running at 0 queries per second, 4->4 procs, for 300000 calls: http://127.0.0.1:8000/
 14:42:36 I httprunner.go:87> Starting http test for http://127.0.0.1:8000/ with 100 threads at -1.0 qps and parallel warmup
@@ -392,3 +443,4 @@ Code 200 : 300000 (100.0 %)
 Response Header Sizes : count 300000 avg 100.56341 +/- 38 min 62 max 138 sum 30169024
 Response Body/Total Sizes : count 300000 avg 106.14496 +/- 43.5 min 62 max 149 sum 31843488
 All done 300000 calls (plus 0 warmup) 1.442 ms avg, 69233.9 qps
+~~~~
