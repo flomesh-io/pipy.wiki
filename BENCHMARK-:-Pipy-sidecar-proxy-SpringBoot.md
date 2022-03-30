@@ -1,7 +1,3 @@
----
-BENCHMARK : Pipy as proxy for SpringBoot REST service
----
-
 # BENCHMARK：Pipy as proxy for SpringBoot REST service
 
 In this test, we used [Pipy](https://flomesh.io) as a sidecar proxy for the SpringBoot REST service. Both proxy and Springboot service are deployed on same node and communicate via localhost.
