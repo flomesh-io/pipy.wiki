@@ -134,7 +134,7 @@ That's it, You should now have everything You need to setup a fault tolerant and
 We performed  various testes with pipy, haproxy, twemproxy, and single redis instance to find out the drop in through by applying proxy before redis. 
 following are the test result performed on our VM with 4C8G with OS 20.04.4 LTS (Focal Fossa) ARM64 running on our Mac M1 Max.
 
-[[/images/benchmark.png]]
+[[/images/redis-benchmark.png]]
 
 It is clear that adding any proxy before Redis is going to cause performance penalty, but that's the cost which one had to pay to achieve the benefits proxy brings.
 
