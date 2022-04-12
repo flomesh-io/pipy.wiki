@@ -11,7 +11,7 @@ A proxy server is usually deployed in the middle of two isolated networks where 
 * Metrics collection. Proxy captures data statistics and summarizes it to NPM software for network optimization and network planning
 * Information security. In addition to access control, proxies can also be used for security auditing, TLS/SSL offloading, and data encryption to meet security requirements
 
-In addition to proxying, routers provide the functionality of bridging two networks. Routers work at layer 3 of the network while Proxies work at layers 3 and above, like  layer 4 and layer 7.
+In addition to proxying, routers provide the functionality of bridging two networks. Routers work at layer 3 of the network while Proxies work at layers above 3, like  layer 4 and layer 7.
 
 Proxy servers have gone through following evolutions during its development:
 
