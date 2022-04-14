@@ -54,7 +54,7 @@ We ran tests for below criteria:
  
 We did not change any kernel parameters other than **Max open files**; We set the maximum number of open files to **1024000**.
 
-The script we use for pipy is `tutorial/02-echo/echo.js`. This script listens on 3 ports, 8080 for basic hello world information, 8081 for echo service, and 8082 for dynamic content with the client's IP address.
+The script we use for pipy is [`tutorial/02-echo/hello.js`](https://github.com/flomesh-io/pipy/blob/main/tutorial/02-echo/hello.js). This script listens on 3 ports, 8080 for basic hello world information, 8081 for echo service, and 8082 for dynamic content with the client's IP address.
 
 ## Test Cases 
 
