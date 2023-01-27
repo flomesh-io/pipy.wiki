@@ -210,7 +210,7 @@ node   0
 
 在测试过程中，我们对每个测试都执行3次以考擦稳定性。
 
-# TC1 : 1 Thread
+## TC1 : 1 Thread
 
 ~~~bash
 [root@localhost ~]# wrk -c100 -t1 -d30 http://localhost:8080/ --latency
@@ -282,4 +282,563 @@ KiB Swap: 16252924 total, 16252924 free,        0 used. 31020088 avail Mem
    PID USER      PR  NI    VIRT    RES    SHR S  %CPU %MEM     TIME+ COMMAND                                    
  93877 root      20   0  157160   7528   3060 S  99.7  0.0   1:10.63 pipy9                                      
  93892 root      20   0  187816   3852   1320 S  83.4  0.0   0:09.05 wrk     
+~~~
+
+## TC1 : 2 Threads
+
+~~~bash
+[root@localhost ~]# wrk -c200 -t2 -d30 http://localhost:8080/ --latency
+Running 30s test @ http://localhost:8080/
+  2 threads and 200 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   713.81us  101.03us  22.77ms   95.89%
+    Req/Sec   140.50k     4.80k  152.62k    91.83%
+  Latency Distribution
+     50%  681.00us
+     75%  761.00us
+     90%  771.00us
+     99%    1.08ms
+  8391393 requests in 30.00s, 512.17MB read
+Requests/sec: 279667.72
+Transfer/sec:     17.07MB
+[root@localhost ~]# wrk -c200 -t2 -d30 http://localhost:8080/ --latency
+Running 30s test @ http://localhost:8080/
+  2 threads and 200 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   696.38us   35.87us  11.98ms   97.95%
+    Req/Sec   144.00k     3.42k  152.96k    95.85%
+  Latency Distribution
+     50%  695.00us
+     75%  702.00us
+     90%  708.00us
+     99%  739.00us
+  8627069 requests in 30.10s, 526.55MB read
+Requests/sec: 286570.16
+Transfer/sec:     17.49MB
+[root@localhost ~]# wrk -c200 -t2 -d30 http://localhost:8080/ --latency
+Running 30s test @ http://localhost:8080/
+  2 threads and 200 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   686.39us   45.86us   2.30ms   75.95%
+    Req/Sec   146.05k     2.40k  153.49k    92.19%
+  Latency Distribution
+     50%  697.00us
+     75%  727.00us
+     90%  733.00us
+     99%  749.00us
+  8751690 requests in 30.10s, 534.16MB read
+Requests/sec: 290723.14
+Transfer/sec:     17.74MB
+~~~
+
+~~~bash
+top - 23:43:42 up 1 day, 29 min,  3 users,  load average: 0.58, 0.47, 0.35
+Threads: 270 total,   5 running, 265 sleeping,   0 stopped,   0 zombie
+%Cpu0  : 42.4 us, 35.4 sy,  0.0 ni,  0.0 id,  0.0 wa,  0.0 hi, 22.2 si,  0.0 st
+%Cpu1  :  1.7 us,  7.6 sy,  0.0 ni, 86.9 id,  0.0 wa,  0.0 hi,  3.8 si,  0.0 st
+%Cpu2  :  4.0 us, 20.2 sy,  0.0 ni, 66.5 id,  0.0 wa,  0.0 hi,  9.2 si,  0.0 st
+%Cpu3  :  1.3 us,  6.0 sy,  0.0 ni, 88.9 id,  0.0 wa,  0.0 hi,  3.7 si,  0.0 st
+%Cpu4  :  7.2 us, 36.9 sy,  0.0 ni, 37.3 id,  0.0 wa,  0.0 hi, 18.5 si,  0.0 st
+%Cpu5  :  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+%Cpu6  :  0.0 us,  0.3 sy,  0.0 ni, 99.7 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+%Cpu7  : 42.2 us, 33.6 sy,  0.0 ni,  0.0 id,  0.0 wa,  0.0 hi, 24.3 si,  0.0 st
+%Cpu8  :  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+%Cpu9  :  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+%Cpu10 :  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+%Cpu11 :  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+%Cpu12 :  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+%Cpu13 :  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+%Cpu14 :  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+%Cpu15 :  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+KiB Mem : 32253728 total, 22544080 free,   812548 used,  8897100 buff/cache
+KiB Swap: 16252924 total, 16252924 free,        0 used. 31021072 avail Mem 
+
+   PID USER      PR  NI    VIRT    RES    SHR S %CPU %MEM     TIME+ COMMAND                                     
+ 93900 root      20   0  230892   7060   3060 R 99.9  0.0   0:11.72 pipy9                                       
+ 93901 root      20   0  230892   7060   3060 R 99.7  0.0   0:11.71 pipy9                                       
+ 93906 root      20   0  262492   4376   1408 R 72.5  0.0   0:08.80 wrk                                         
+ 93905 root      20   0  262492   4376   1408 R 72.2  0.0   0:08.42 wrk       
+~~~
+
+## TC3 : 4 Threads
+
+~~~bash
+[root@localhost ~]# wrk -c400 -t4 -d30 http://localhost:8080/ --latency
+Running 30s test @ http://localhost:8080/
+  4 threads and 400 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   706.09us  252.17us  47.47ms   99.02%
+    Req/Sec   142.48k     6.71k  157.61k    86.33%
+  Latency Distribution
+     50%  682.00us
+     75%  730.00us
+     90%  770.00us
+     99%    0.96ms
+  17015503 requests in 30.00s, 1.01GB read
+Requests/sec: 567093.25
+Transfer/sec:     34.61MB
+[root@localhost ~]# wrk -c400 -t4 -d30 http://localhost:8080/ --latency
+Running 30s test @ http://localhost:8080/
+  4 threads and 400 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   683.24us   58.77us  15.00ms   79.55%
+    Req/Sec   146.56k     6.43k  157.10k    77.08%
+  Latency Distribution
+     50%  679.00us
+     75%  714.00us
+     90%  741.00us
+     99%  797.00us
+  17563955 requests in 30.11s, 1.05GB read
+Requests/sec: 583406.21
+Transfer/sec:     35.61MB
+[root@localhost ~]# wrk -c400 -t4 -d30 http://localhost:8080/ --latency
+Running 30s test @ http://localhost:8080/
+  4 threads and 400 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   671.29us   67.94us   8.17ms   68.98%
+    Req/Sec   149.04k     7.32k  164.91k    73.59%
+  Latency Distribution
+     50%  678.00us
+     75%  725.00us
+     90%  763.00us
+     99%  792.00us
+  17861568 requests in 30.10s, 1.06GB read
+Requests/sec: 593334.86
+Transfer/sec:     36.21MB
+~~~
+
+~~~bash
+top - 00:17:33 up 1 day,  1:03,  3 users,  load average: 1.51, 0.37, 0.17
+Threads: 274 total,   9 running, 265 sleeping,   0 stopped,   0 zombie
+%Cpu0  :  5.4 us, 21.4 sy,  0.0 ni, 61.8 id,  0.0 wa,  0.0 hi, 11.4 si,  0.0 st
+%Cpu1  : 44.7 us, 33.3 sy,  0.0 ni,  0.0 id,  0.0 wa,  0.0 hi, 22.0 si,  0.0 st
+%Cpu2  : 42.9 us, 34.6 sy,  0.0 ni,  0.0 id,  0.0 wa,  0.0 hi, 22.6 si,  0.0 st
+%Cpu3  : 10.9 us, 38.3 sy,  0.0 ni, 30.5 id,  0.0 wa,  0.0 hi, 20.3 si,  0.0 st
+%Cpu4  :  3.8 us, 14.1 sy,  0.0 ni, 75.5 id,  0.0 wa,  0.0 hi,  6.6 si,  0.0 st
+%Cpu5  : 43.9 us, 34.6 sy,  0.0 ni,  0.0 id,  0.0 wa,  0.0 hi, 21.6 si,  0.0 st
+%Cpu6  : 42.7 us, 34.8 sy,  0.0 ni,  0.0 id,  0.0 wa,  0.0 hi, 22.5 si,  0.0 st
+%Cpu7  :  4.5 us, 16.3 sy,  0.0 ni, 72.3 id,  0.0 wa,  0.0 hi,  6.9 si,  0.0 st
+%Cpu8  :  2.8 us, 12.6 sy,  0.0 ni, 78.6 id,  0.0 wa,  0.0 hi,  6.0 si,  0.0 st
+%Cpu9  :  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+%Cpu10 :  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+%Cpu11 :  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+%Cpu12 :  6.5 us, 27.7 sy,  0.0 ni, 51.8 id,  0.0 wa,  0.0 hi, 14.0 si,  0.0 st
+%Cpu13 :  0.0 us,  0.3 sy,  0.0 ni, 99.7 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+%Cpu14 :  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+%Cpu15 :  6.4 us, 27.0 sy,  0.0 ni, 52.8 id,  0.0 wa,  0.0 hi, 13.8 si,  0.0 st
+KiB Mem : 32253728 total, 22530596 free,   826040 used,  8897092 buff/cache
+KiB Swap: 16252924 total, 16252924 free,        0 used. 31007580 avail Mem 
+
+   PID USER      PR  NI    VIRT    RES    SHR S %CPU %MEM     TIME+ COMMAND                                     
+ 93937 root      20   0  378356  19384   3068 R 99.9  0.1   0:21.62 pipy9                                       
+ 93939 root      20   0  378356  19384   3068 R 99.9  0.1   0:21.62 pipy9                                       
+ 93938 root      20   0  378356  19384   3068 R 99.7  0.1   0:21.61 pipy9                                       
+ 93936 root      20   0  378356  19384   3068 R 99.3  0.1   0:21.61 pipy9                                       
+ 93944 root      20   0  412008   5684   1420 R 78.4  0.0   0:16.63 wrk                                         
+ 93945 root      20   0  412008   5684   1420 R 78.4  0.0   0:16.62 wrk                                         
+ 93946 root      20   0  412008   5684   1420 R 77.4  0.0   0:16.62 wrk                                         
+ 93943 root      20   0  412008   5684   1420 R 77.1  0.0   0:16.75 wrk   
+~~~
+
+## TC4 : 8 Threads
+
+从8线程开始，我们增加从AMD台式机的测试，因为pipy的线程数加上wrk的线程数已经达到和超过Intel服务器总线程数量。
+
+### 本地测试结果：
+
+~~~bash
+[root@localhost ~]# wrk -c800 -t6 -d30 http://localhost:8080/ --latency
+Running 30s test @ http://localhost:8080/
+  6 threads and 800 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     0.90ms  213.88us  10.58ms   62.50%
+    Req/Sec   147.38k     6.66k  159.94k    64.50%
+  Latency Distribution
+     50%    0.93ms
+     75%    1.04ms
+     90%    1.17ms
+     99%    1.32ms
+  26394824 requests in 30.01s, 1.57GB read
+Requests/sec: 879636.03
+Transfer/sec:     53.69MB
+[root@localhost ~]# wrk -c800 -t6 -d30 http://localhost:8080/ --latency
+Running 30s test @ http://localhost:8080/
+  6 threads and 800 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     0.92ms  227.16us  15.83ms   60.63%
+    Req/Sec   144.33k     7.16k  160.47k    65.83%
+  Latency Distribution
+     50%    1.00ms
+     75%    1.09ms
+     90%    1.15ms
+     99%    1.23ms
+  25853073 requests in 30.01s, 1.54GB read
+Requests/sec: 861582.11
+Transfer/sec:     52.59MB
+[root@localhost ~]# wrk -c800 -t6 -d30 http://localhost:8080/ --latency
+Running 30s test @ http://localhost:8080/
+  6 threads and 800 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     0.90ms  214.27us  19.25ms   55.80%
+    Req/Sec   147.55k     6.99k  162.61k    75.17%
+  Latency Distribution
+     50%    0.96ms
+     75%    1.06ms
+     90%    1.15ms
+     99%    1.24ms
+  26428474 requests in 30.01s, 1.58GB read
+Requests/sec: 880760.83
+Transfer/sec:     53.76MB
+~~~
+
+~~~bash
+top - 00:21:24 up 1 day,  1:07,  3 users,  load average: 1.78, 1.05, 0.50
+Threads: 280 total,  16 running, 264 sleeping,   0 stopped,   0 zombie
+%Cpu0  :  7.0 us,  8.4 sy,  0.0 ni, 81.2 id,  0.0 wa,  0.0 hi,  3.4 si,  0.0 st
+%Cpu1  : 19.6 us, 43.3 sy,  0.0 ni, 18.6 id,  0.0 wa,  0.0 hi, 18.6 si,  0.0 st
+%Cpu2  : 19.0 us, 44.3 sy,  0.0 ni, 16.3 id,  0.0 wa,  0.0 hi, 20.4 si,  0.0 st
+%Cpu3  : 38.3 us, 36.9 sy,  0.0 ni,  4.0 id,  0.0 wa,  0.0 hi, 20.8 si,  0.0 st
+%Cpu4  : 27.2 us, 31.3 sy,  0.0 ni, 23.5 id,  0.0 wa,  0.0 hi, 18.0 si,  0.0 st
+%Cpu5  : 15.0 us, 51.7 sy,  0.0 ni, 11.6 id,  0.0 wa,  0.0 hi, 21.8 si,  0.0 st
+%Cpu6  : 13.2 us, 35.9 sy,  0.0 ni, 35.3 id,  0.0 wa,  0.0 hi, 15.6 si,  0.0 st
+%Cpu7  : 19.2 us, 32.3 sy,  0.0 ni, 34.7 id,  0.0 wa,  0.0 hi, 13.8 si,  0.0 st
+%Cpu8  : 49.7 us, 33.4 sy,  0.0 ni,  0.0 id,  0.0 wa,  0.0 hi, 16.9 si,  0.0 st
+%Cpu9  : 15.0 us, 51.9 sy,  0.0 ni,  9.8 id,  0.0 wa,  0.0 hi, 23.3 si,  0.0 st
+%Cpu10 : 53.2 us, 29.2 sy,  0.0 ni,  0.0 id,  0.0 wa,  0.0 hi, 17.6 si,  0.0 st
+%Cpu11 : 44.6 us, 36.6 sy,  0.0 ni,  1.7 id,  0.0 wa,  0.0 hi, 17.1 si,  0.0 st
+%Cpu12 : 48.7 us, 32.3 sy,  0.0 ni,  0.3 id,  0.0 wa,  0.0 hi, 18.7 si,  0.0 st
+%Cpu13 : 36.7 us, 39.1 sy,  0.0 ni,  4.4 id,  0.0 wa,  0.0 hi, 19.9 si,  0.0 st
+%Cpu14 : 50.5 us, 30.6 sy,  0.0 ni,  0.0 id,  0.0 wa,  0.0 hi, 18.9 si,  0.0 st
+%Cpu15 : 51.5 us, 32.2 sy,  0.0 ni,  0.0 id,  0.0 wa,  0.0 hi, 16.3 si,  0.0 st
+KiB Mem : 32253728 total, 22531304 free,   825596 used,  8896828 buff/cache
+KiB Swap: 16252924 total, 16252924 free,        0 used. 31008024 avail Mem 
+
+   PID USER      PR  NI    VIRT    RES    SHR S %CPU %MEM     TIME+ COMMAND                                     
+ 93961 root      20   0  673284  17168   3060 R 99.9  0.1   0:11.76 pipy9                                       
+ 93966 root      20   0  673284  17168   3060 R 99.9  0.1   0:11.76 pipy9                                       
+ 93967 root      20   0  673284  17168   3060 R 99.9  0.1   0:11.76 pipy9                                       
+ 93962 root      20   0  673284  17168   3060 R 99.7  0.1   0:11.75 pipy9                                       
+ 93963 root      20   0  673284  17168   3060 R 99.7  0.1   0:11.75 pipy9                                       
+ 93964 root      20   0  673284  17168   3060 R 99.7  0.1   0:11.75 pipy9                                       
+ 93965 root      20   0  673284  17168   3060 R 99.7  0.1   0:11.75 pipy9                                       
+ 93968 root      20   0  673284  17168   3060 R 99.7  0.1   0:11.75 pipy9                                       
+ 93973 root      20   0  561720   7988   1384 R 95.0  0.0   0:10.71 wrk                                         
+ 93976 root      20   0  561720   7988   1384 R 95.0  0.0   0:10.72 wrk                                         
+ 93972 root      20   0  561720   7988   1384 R 94.7  0.0   0:10.81 wrk                                         
+ 93974 root      20   0  561720   7988   1384 R 94.4  0.0   0:10.67 wrk                                         
+ 93975 root      20   0  561720   7988   1384 R 94.4  0.0   0:10.67 wrk                                         
+ 93971 root      20   0  561720   7988   1384 R 91.7  0.0   0:10.82 wrk        
+~~~
+
+### 从AMD台式机测试结果：
+
+注意，从pipy 8线程开始，测试结果中开始出现超过100万RPS的结果。
+
+~~~bash
+root@pve8:~# wrk -c800 -t8 -d20 http://10.10.6.1:8080/ --latency
+Running 20s test @ http://10.10.6.1:8080/
+  8 threads and 800 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     0.85ms  523.28us  52.97ms   91.47%
+    Req/Sec   116.81k     9.25k  173.89k    76.25%
+  Latency Distribution
+     50%  789.00us
+     75%    1.03ms
+     90%    1.30ms
+     99%    2.00ms
+  18598311 requests in 20.03s, 1.11GB read
+Requests/sec: 928379.69
+Transfer/sec:     56.66MB
+root@pve8:~# wrk -c800 -t8 -d20 http://10.10.6.1:8080/ --latency
+Running 20s test @ http://10.10.6.1:8080/
+  8 threads and 800 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   779.32us  515.44us  19.19ms   87.39%
+    Req/Sec   124.69k     9.15k  179.50k    69.52%
+  Latency Distribution
+     50%  639.00us
+     75%    0.99ms
+     90%    1.30ms
+     99%    1.76ms
+  19864558 requests in 20.10s, 1.18GB read
+Requests/sec: 988290.11
+Transfer/sec:     60.32MB
+root@pve8:~# wrk -c800 -t8 -d20 http://10.10.6.1:8080/ --latency
+Running 20s test @ http://10.10.6.1:8080/
+  8 threads and 800 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   752.40us  593.56us  46.36ms   91.47%
+    Req/Sec   130.36k     9.02k  164.74k    70.50%
+  Latency Distribution
+     50%  573.00us
+     75%    0.93ms
+     90%    1.18ms
+     99%    1.98ms
+  20756097 requests in 20.03s, 1.24GB read
+Requests/sec: 1036149.19
+Transfer/sec:     63.24MB
+~~~
+
+~~~bash
+top - 00:32:01 up 1 day,  1:17,  3 users,  load average: 1.64, 2.82, 1.86
+Threads: 273 total,   9 running, 264 sleeping,   0 stopped,   0 zombie
+%Cpu0  :  1.0 us,  1.0 sy,  0.0 ni, 98.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+%Cpu1  : 37.3 us, 25.3 sy,  0.0 ni,  1.3 id,  0.0 wa,  0.0 hi, 36.0 si,  0.0 st
+%Cpu2  : 58.7 us, 32.7 sy,  0.0 ni,  1.0 id,  0.0 wa,  0.0 hi,  7.7 si,  0.0 st
+%Cpu3  : 52.5 us, 41.4 sy,  0.0 ni,  5.8 id,  0.0 wa,  0.0 hi,  0.3 si,  0.0 st
+%Cpu4  : 12.4 us, 10.7 sy,  0.0 ni, 74.5 id,  0.0 wa,  0.0 hi,  2.3 si,  0.0 st
+%Cpu5  : 43.5 us, 33.8 sy,  0.0 ni, 10.4 id,  0.0 wa,  0.0 hi, 12.4 si,  0.0 st
+%Cpu6  :  2.3 us,  2.7 sy,  0.0 ni, 95.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+%Cpu7  : 54.8 us, 30.2 sy,  0.0 ni,  2.7 id,  0.0 wa,  0.0 hi, 12.3 si,  0.0 st
+%Cpu8  :  3.3 us,  2.9 sy,  0.0 ni, 92.6 id,  0.0 wa,  0.0 hi,  1.2 si,  0.0 st
+%Cpu9  : 54.8 us, 33.2 sy,  0.0 ni,  0.0 id,  0.0 wa,  0.0 hi, 12.0 si,  0.0 st
+%Cpu10 : 44.5 us, 25.8 sy,  0.0 ni,  4.7 id,  0.0 wa,  0.0 hi, 25.1 si,  0.0 st
+%Cpu11 :  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+%Cpu12 :  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+%Cpu13 :  6.8 us,  5.2 sy,  0.0 ni, 85.5 id,  0.0 wa,  0.0 hi,  2.4 si,  0.0 st
+%Cpu14 :  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+%Cpu15 : 36.6 us, 23.1 sy,  0.0 ni, 19.0 id,  0.0 wa,  0.0 hi, 21.4 si,  0.0 st
+KiB Mem : 32253728 total, 22513244 free,   843416 used,  8897068 buff/cache
+KiB Swap: 16252924 total, 16252924 free,        0 used. 30990204 avail Mem 
+
+   PID USER      PR  NI    VIRT    RES    SHR S %CPU %MEM     TIME+ COMMAND                                     
+ 93963 root      20   0  673284  39556   3064 R 99.7  0.1   3:12.04 pipy9                                       
+ 93966 root      20   0  673284  39556   3064 R 99.7  0.1   3:12.06 pipy9                                       
+ 93961 root      20   0  673284  39556   3064 R 99.3  0.1   3:12.00 pipy9                                       
+ 93962 root      20   0  673284  39556   3064 R 99.3  0.1   3:12.03 pipy9                                       
+ 93964 root      20   0  673284  39556   3064 R 99.3  0.1   3:12.06 pipy9                                       
+ 93967 root      20   0  673284  39556   3064 R 99.3  0.1   3:12.01 pipy9                                       
+ 93968 root      20   0  673284  39556   3064 R 99.3  0.1   3:12.04 pipy9                                       
+ 93965 root      20   0  673284  39556   3064 R 99.0  0.1   3:12.04 pipy9    
+~~~
+
+## TC5 : 10 Threads
+
+可以观察到，在pipy 10线程时候，可以稳定实现超过100万RPS的处理能力；甚至第三次测试达到116万RPS。
+
+~~~bash
+root@pve8:~# wrk -c1000 -t10 -d20 http://10.10.6.1:8080/ --latency
+Running 20s test @ http://10.10.6.1:8080/
+  10 threads and 1000 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     1.01ms    1.06ms  64.50ms   96.78%
+    Req/Sec   106.25k    11.39k  143.87k    66.90%
+  Latency Distribution
+     50%    0.87ms
+     75%    1.10ms
+     90%    1.40ms
+     99%    5.57ms
+  21170346 requests in 20.08s, 1.26GB read
+Requests/sec: 1054249.43
+Transfer/sec:     64.35MB
+root@pve8:~# wrk -c1000 -t10 -d20 http://10.10.6.1:8080/ --latency
+Running 20s test @ http://10.10.6.1:8080/
+  10 threads and 1000 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     0.97ms    1.06ms  47.04ms   96.60%
+    Req/Sec   111.95k    10.86k  153.71k    70.25%
+  Latency Distribution
+     50%  812.00us
+     75%    1.04ms
+     90%    1.36ms
+     99%    5.98ms
+  22303769 requests in 20.08s, 1.33GB read
+Requests/sec: 1110522.81
+Transfer/sec:     67.78MB
+root@pve8:~# wrk -c1000 -t10 -d20 http://10.10.6.1:8080/ --latency
+Running 20s test @ http://10.10.6.1:8080/
+  10 threads and 1000 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     0.93ms    1.18ms  59.22ms   96.78%
+    Req/Sec   117.45k    12.51k  155.26k    68.40%
+  Latency Distribution
+     50%  766.00us
+     75%    1.02ms
+     90%    1.33ms
+     99%    6.58ms
+  23406622 requests in 20.08s, 1.40GB read
+Requests/sec: 1165900.45
+Transfer/sec:     71.16MB
+~~~
+
+~~~bash
+top - 00:38:09 up 1 day,  1:24,  3 users,  load average: 1.68, 1.80, 1.72
+Tasks: 248 total,   1 running, 247 sleeping,   0 stopped,   0 zombie
+%Cpu0  :  7.3 us,  5.0 sy,  0.0 ni, 85.7 id,  0.0 wa,  0.0 hi,  2.0 si,  0.0 st
+%Cpu1  : 35.6 us, 19.7 sy,  0.0 ni, 33.1 id,  0.0 wa,  0.0 hi, 11.6 si,  0.0 st
+%Cpu2  : 33.0 us, 23.3 sy,  0.0 ni, 37.3 id,  0.0 wa,  0.0 hi,  6.3 si,  0.0 st
+%Cpu3  : 41.6 us, 25.3 sy,  0.0 ni, 15.2 id,  0.0 wa,  0.0 hi, 17.9 si,  0.0 st
+%Cpu4  : 13.1 us, 10.4 sy,  0.0 ni, 73.8 id,  0.0 wa,  0.0 hi,  2.7 si,  0.0 st
+%Cpu5  : 29.9 us, 20.7 sy,  0.0 ni, 36.9 id,  0.0 wa,  0.0 hi, 12.5 si,  0.0 st
+%Cpu6  :  8.3 us,  5.6 sy,  0.0 ni, 83.4 id,  0.0 wa,  0.0 hi,  2.7 si,  0.0 st
+%Cpu7  : 53.8 us, 32.2 sy,  0.0 ni,  0.0 id,  0.0 wa,  0.0 hi, 14.0 si,  0.0 st
+%Cpu8  : 32.6 us, 26.7 sy,  0.0 ni, 34.4 id,  0.0 wa,  0.0 hi,  6.3 si,  0.0 st
+%Cpu9  : 54.6 us, 31.5 sy,  0.0 ni,  0.7 id,  0.0 wa,  0.0 hi, 13.2 si,  0.0 st
+%Cpu10 : 32.6 us, 21.9 sy,  0.0 ni, 41.6 id,  0.0 wa,  0.0 hi,  3.9 si,  0.0 st
+%Cpu11 : 53.5 us, 32.2 sy,  0.0 ni,  0.3 id,  0.0 wa,  0.0 hi, 14.0 si,  0.0 st
+%Cpu12 :  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+%Cpu13 : 38.3 us, 25.9 sy,  0.0 ni, 28.5 id,  0.0 wa,  0.0 hi,  7.3 si,  0.0 st
+%Cpu14 : 52.2 us, 34.3 sy,  0.0 ni,  1.7 id,  0.0 wa,  0.0 hi, 11.8 si,  0.0 st
+%Cpu15 : 51.5 us, 32.6 sy,  0.0 ni,  1.0 id,  0.0 wa,  0.0 hi, 15.0 si,  0.0 st
+KiB Mem : 32253728 total, 22524340 free,   831944 used,  8897444 buff/cache
+KiB Swap: 16252924 total, 16252924 free,        0 used. 31001676 avail Mem 
+
+   PID USER      PR  NI    VIRT    RES    SHR S  %CPU %MEM     TIME+ COMMAND                                    
+ 94022 root      20   0  820748  30468   3064 S 990.1  0.1   5:14.37 pipy9    
+~~~
+
+## TC6 : 12 Threads
+
+可以观察到，在12线程时候，wrk的结果开始出现Socket errors，主要是因为运行wrk的AMD台式机只有12线程。同时可以观察到，在12线程时候，RPS可以稳定在120万以上。
+
+~~~bash
+root@pve8:~# wrk -c1200 -t12 -d20 http://10.10.6.1:8080/ --latency
+Running 20s test @ http://10.10.6.1:8080/
+  12 threads and 1200 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     0.89ms    1.22ms  28.10ms   96.60%
+    Req/Sec   111.20k    32.79k  167.96k    89.23%
+  Latency Distribution
+     50%  722.00us
+     75%    0.88ms
+     90%    1.11ms
+     99%    7.20ms
+  24400093 requests in 20.10s, 1.45GB read
+  Socket errors: connect 191, read 0, write 0, timeout 0
+Requests/sec: 1214173.16
+Transfer/sec:     74.11MB
+root@pve8:~# wrk -c1200 -t12 -d20 http://10.10.6.1:8080/ --latency
+Running 20s test @ http://10.10.6.1:8080/
+  12 threads and 1200 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     0.99ms    1.54ms  34.87ms   95.07%
+    Req/Sec   101.08k    26.68k  166.28k    65.23%
+  Latency Distribution
+     50%  703.00us
+     75%    0.90ms
+     90%    1.18ms
+     99%    9.06ms
+  24176741 requests in 20.09s, 1.44GB read
+  Socket errors: connect 191, read 0, write 0, timeout 0
+Requests/sec: 1203599.89
+Transfer/sec:     73.46MB
+root@pve8:~# wrk -c1200 -t12 -d20 http://10.10.6.1:8080/ --latency
+Running 20s test @ http://10.10.6.1:8080/
+  12 threads and 1200 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     0.97ms    1.49ms  42.10ms   95.13%
+    Req/Sec   102.44k    27.64k  163.32k    74.67%
+  Latency Distribution
+     50%  697.00us
+     75%    0.88ms
+     90%    1.15ms
+     99%    9.04ms
+  24497260 requests in 20.10s, 1.46GB read
+  Socket errors: connect 191, read 0, write 0, timeout 0
+Requests/sec: 1219031.76
+Transfer/sec:     74.40MB
+~~~
+
+~~~bash
+top - 00:41:10 up 1 day,  1:27,  2 users,  load average: 2.29, 1.91, 1.79
+Tasks: 246 total,   1 running, 245 sleeping,   0 stopped,   0 zombie
+%Cpu0  : 40.6 us, 21.5 sy,  0.0 ni, 26.8 id,  0.0 wa,  0.0 hi, 11.1 si,  0.0 st
+%Cpu1  : 48.3 us, 31.3 sy,  0.0 ni,  3.7 id,  0.0 wa,  0.0 hi, 16.7 si,  0.0 st
+%Cpu2  : 42.3 us, 26.6 sy,  0.0 ni, 25.9 id,  0.0 wa,  0.0 hi,  5.2 si,  0.0 st
+%Cpu3  : 45.2 us, 31.0 sy,  0.0 ni, 10.2 id,  0.0 wa,  0.0 hi, 13.6 si,  0.0 st
+%Cpu4  : 17.5 us, 12.7 sy,  0.0 ni, 64.6 id,  0.0 wa,  0.0 hi,  5.2 si,  0.0 st
+%Cpu5  : 41.3 us, 27.4 sy,  0.0 ni, 18.4 id,  0.0 wa,  0.0 hi, 12.8 si,  0.0 st
+%Cpu6  : 33.6 us, 17.4 sy,  0.0 ni, 40.9 id,  0.0 wa,  0.0 hi,  8.1 si,  0.0 st
+%Cpu7  : 51.9 us, 29.6 sy,  0.0 ni,  6.1 id,  0.0 wa,  0.0 hi, 12.5 si,  0.0 st
+%Cpu8  : 40.0 us, 24.6 sy,  0.0 ni, 19.3 id,  0.0 wa,  0.0 hi, 16.1 si,  0.0 st
+%Cpu9  : 55.7 us, 30.0 sy,  0.0 ni,  1.0 id,  0.0 wa,  0.0 hi, 13.3 si,  0.0 st
+%Cpu10 : 33.7 us, 20.4 sy,  0.0 ni, 36.9 id,  0.0 wa,  0.0 hi,  9.0 si,  0.0 st
+%Cpu11 : 54.3 us, 30.5 sy,  0.0 ni,  2.0 id,  0.0 wa,  0.0 hi, 13.2 si,  0.0 st
+%Cpu12 :  1.0 us,  0.7 sy,  0.0 ni, 98.0 id,  0.0 wa,  0.0 hi,  0.3 si,  0.0 st
+%Cpu13 : 39.3 us, 27.9 sy,  0.0 ni, 24.5 id,  0.0 wa,  0.0 hi,  8.3 si,  0.0 st
+%Cpu14 : 51.4 us, 31.4 sy,  0.0 ni,  5.1 id,  0.0 wa,  0.0 hi, 12.2 si,  0.0 st
+%Cpu15 : 43.9 us, 28.7 sy,  0.0 ni, 12.2 id,  0.0 wa,  0.0 hi, 15.2 si,  0.0 st
+KiB Mem : 32253728 total, 22529704 free,   826476 used,  8897548 buff/cache
+KiB Swap: 16252924 total, 16252924 free,        0 used. 31007172 avail Mem 
+
+   PID USER      PR  NI    VIRT    RES    SHR S  %CPU %MEM     TIME+ COMMAND                                    
+ 94036 root      20   0  968212  26276   3060 S  1172  0.1   3:00.04 pipy9            
+~~~
+
+## TC7 ： 16 Threads
+
+最后我们把pipy的线程数设置成CPU最大线程数。从TC6我们知道，wrk所在的AMD主机已经接近性能极限，但是我们还是试下更极限的测试～
+
+~~~bash
+root@pve8:~# wrk -c1600 -t10 -d20 http://10.10.6.1:8080/ --latency
+Running 20s test @ http://10.10.6.1:8080/
+  10 threads and 1600 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   667.16us    0.91ms  48.94ms   98.03%
+    Req/Sec   133.92k    22.06k  178.08k    81.39%
+  Latency Distribution
+     50%  571.00us
+     75%  725.00us
+     90%    0.88ms
+     99%    4.01ms
+  26672324 requests in 20.09s, 1.59GB read
+  Socket errors: connect 589, read 0, write 0, timeout 0
+Requests/sec: 1327589.21
+Transfer/sec:     81.03MB
+root@pve8:~# wrk -c1600 -t10 -d20 http://10.10.6.1:8080/ --latency
+Running 20s test @ http://10.10.6.1:8080/
+  10 threads and 1600 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   611.91us  733.13us  28.98ms   98.19%
+    Req/Sec   134.61k    28.27k  195.17k    84.54%
+  Latency Distribution
+     50%  498.00us
+     75%  721.00us
+     90%    0.92ms
+     99%    2.64ms
+  26798275 requests in 20.04s, 1.60GB read
+  Socket errors: connect 589, read 0, write 0, timeout 0
+Requests/sec: 1337142.66
+Transfer/sec:     81.61MB
+root@pve8:~# wrk -c1600 -t10 -d20 http://10.10.6.1:8080/ --latency
+Running 20s test @ http://10.10.6.1:8080/
+  10 threads and 1600 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   671.95us    0.89ms  34.32ms   97.99%
+    Req/Sec   131.52k    27.67k  187.85k    78.93%
+  Latency Distribution
+     50%  572.00us
+     75%  741.00us
+     90%    0.89ms
+     99%    4.11ms
+  26185447 requests in 20.08s, 1.56GB read
+  Socket errors: connect 589, read 0, write 0, timeout 0
+Requests/sec: 1303802.77
+Transfer/sec:     79.58MB
+~~~
+
+~~~bash
+top - 00:52:04 up 1 day,  1:37,  2 users,  load average: 6.93, 3.79, 2.74
+Tasks: 247 total,   1 running, 246 sleeping,   0 stopped,   0 zombie
+%Cpu0  : 52.2 us, 29.2 sy,  0.0 ni,  4.4 id,  0.0 wa,  0.0 hi, 14.2 si,  0.0 st
+%Cpu1  : 46.0 us, 30.9 sy,  0.0 ni,  4.0 id,  0.0 wa,  0.0 hi, 19.1 si,  0.0 st
+%Cpu2  : 46.6 us, 32.2 sy,  0.0 ni,  3.0 id,  0.0 wa,  0.0 hi, 18.1 si,  0.0 st
+%Cpu3  : 46.3 us, 31.2 sy,  0.0 ni,  3.0 id,  0.0 wa,  0.0 hi, 19.5 si,  0.0 st
+%Cpu4  : 48.1 us, 30.6 sy,  0.0 ni,  3.4 id,  0.0 wa,  0.0 hi, 17.8 si,  0.0 st
+%Cpu5  : 47.7 us, 31.0 sy,  0.0 ni,  2.0 id,  0.0 wa,  0.0 hi, 19.3 si,  0.0 st
+%Cpu6  : 53.2 us, 30.6 sy,  0.0 ni,  3.0 id,  0.0 wa,  0.0 hi, 13.1 si,  0.0 st
+%Cpu7  : 51.4 us, 31.4 sy,  0.0 ni,  2.7 id,  0.0 wa,  0.0 hi, 14.5 si,  0.0 st
+%Cpu8  : 45.8 us, 31.6 sy,  0.0 ni,  3.0 id,  0.0 wa,  0.0 hi, 19.5 si,  0.0 st
+%Cpu9  : 54.4 us, 28.0 sy,  0.0 ni,  4.1 id,  0.0 wa,  0.0 hi, 13.5 si,  0.0 st
+%Cpu10 : 47.0 us, 30.5 sy,  0.0 ni,  4.4 id,  0.0 wa,  0.0 hi, 18.1 si,  0.0 st
+%Cpu11 : 50.9 us, 30.4 sy,  0.0 ni,  5.1 id,  0.0 wa,  0.0 hi, 13.7 si,  0.0 st
+%Cpu12 : 52.0 us, 31.8 sy,  0.0 ni,  2.7 id,  0.0 wa,  0.0 hi, 13.5 si,  0.0 st
+%Cpu13 : 47.0 us, 31.1 sy,  0.0 ni,  3.4 id,  0.0 wa,  0.0 hi, 18.6 si,  0.0 st
+%Cpu14 : 52.5 us, 30.5 sy,  0.0 ni,  2.7 id,  0.0 wa,  0.0 hi, 14.2 si,  0.0 st
+%Cpu15 : 45.8 us, 31.6 sy,  0.0 ni,  2.4 id,  0.0 wa,  0.0 hi, 20.2 si,  0.0 st
+KiB Mem : 32253728 total, 22509992 free,   846128 used,  8897608 buff/cache
+KiB Swap: 16252924 total, 16252924 free,        0 used. 30987524 avail Mem 
+
+   PID USER      PR  NI    VIRT    RES    SHR S  %CPU %MEM     TIME+ COMMAND                                    
+ 94055 root      20   0 1263272  46092   3064 S  1531  0.1  18:29.62 pipy9    
 ~~~
