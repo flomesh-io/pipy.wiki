@@ -164,3 +164,24 @@ Usage: wrk <options> <url>
   Numeric arguments may include a SI unit (1k, 1M, 1G)
   Time arguments may include a time unit (2s, 2m, 2h)
 ~~~
+
+在整个测试中，除了调大最大文件打开数，我们没有调整其他的内核参数。
+~~~bash
+[root@localhost conf]# ulimit -a
+core file size          (blocks, -c) 0
+data seg size           (kbytes, -d) unlimited
+scheduling priority             (-e) 0
+file size               (blocks, -f) unlimited
+pending signals                 (-i) 120116
+max locked memory       (kbytes, -l) 64
+max memory size         (kbytes, -m) unlimited
+open files                      (-n) 1024000
+pipe size            (512 bytes, -p) 8
+POSIX message queues     (bytes, -q) 819200
+real-time priority              (-r) 0
+stack size              (kbytes, -s) 8192
+cpu time               (seconds, -t) unlimited
+max user processes              (-u) 120116
+virtual memory          (kbytes, -v) unlimited
+file locks                      (-x) unlimited
+~~~
