@@ -137,7 +137,7 @@ pipy是从GitHub release页面直接下载的，[下载链接](https://github.co
 pipy -e pipy().listen(8080).serveHTTP(new Message("hi")) --reuse-port --threads=12
 ~~~
 
-在测试中，我们尝试了--threads=1、2、4、8、10、12，对应的我们wrk的线程数采用了1、2、4、6、10、10。其中pipy 8 thread情况下，wrk采用了6 thread，且和pipy运行在同一个主机上；pipy在10和12线程情况下，我们在AMD台式机上运行了10线程的wrk。pipy和wrk版本如下：
+在测试中，我们尝试了--threads=1、2、4、8、10、12，对应的我们wrk的线程数采用了1、2、4、6、10、12、16。其中pipy 8 thread情况下，wrk采用了6 thread，且和pipy运行在同一个主机上；pipy在8线程以上的情况下，我们在AMD台式机上运行了10线程的wrk。pipy和wrk版本如下：
 ~~~bash
 [root@localhost conf]# pipy -v
 Version     : 0.90.0-18
@@ -208,7 +208,7 @@ node   0
 
 # 测试过程和结果
 
-在测试过程中，我们对每个测试都执行3次以考擦稳定性。
+在测试过程中，我们对每个测试都执行3次以考察稳定性。
 
 ## TC1 : 1 Thread
 
