@@ -10,7 +10,7 @@ Pipy多线程的实现基于asio的线程库，同时采用Linux内核的port re
 
 # 测试硬件规格
 
-运行pipy的服务器：
+运行pipy的Intel服务器：
 
 ~~~bash
 [root@localhost ~]# lscpu
@@ -43,7 +43,7 @@ Mem:       32253728      839788    22518024       17416     8895916    30993832
 Swap:      16252924           0    16252924
 ~~~
 
-在12线程时候，运行wrk的AMD态势机：
+在做12线程测试时候，运行wrk的AMD台式机：
 ~~~bash
 root@pve8:~# lscpu
 Architecture:                    x86_64
@@ -112,4 +112,55 @@ PING 10.10.6.1 (10.10.6.1) 56(84) bytes of data.
 64 bytes from 10.10.6.1: icmp_seq=1 ttl=64 time=0.084 ms
 64 bytes from 10.10.6.1: icmp_seq=2 ttl=64 time=0.093 ms
 64 bytes from 10.10.6.1: icmp_seq=3 ttl=64 time=0.094 ms
+~~~
+
+# 测试软件环境
+
+运行pipy的服务器采用CentOS 7.9版本：
+~~~bash
+[root@localhost conf]# cat /etc/redhat-release 
+CentOS Linux release 7.9.2009 (Core)
+[root@localhost conf]# uname -a
+Linux localhost.localdomain 3.10.0-693.el7.x86_64 #1 SMP Tue Aug 22 21:09:27 UTC 2017 x86_64 x86_64 x86_64 GNU/Linux
+~~~
+
+在12线程测试案例中，运行wrk的AMD服务器采用Debian11.1版本：
+~~~bash
+root@pve8:~# cat /etc/debian_version 
+11.1
+root@pve8:~# uname -a
+Linux pve8 5.13.19-2-pve #1 SMP PVE 5.13.19-4 (Mon, 29 Nov 2021 12:10:09 +0100) x86_64 GNU/Linux
+~~~
+
+pipy是从GitHub release页面直接下载的，[下载链接](https://github.com/flomesh-io/pipy/releases/download/0.90.0-18/pipy-0.90.0-18-generic_linux-x86_64.tar.gz)，运行的命令是：
+~~~bash
+pipy -e pipy().listen(8080).serveHTTP(new Message("hi")) --reuse-port --threads=12
+~~~
+
+在测试中，我们尝试了--threads=1、2、4、8、10、12，对应的我们wrk的线程数采用了1、2、4、6、10、10。其中pipy 8 thread情况下，wrk采用了6 thread，且和pipy运行在同一个主机上；pipy在10和12线程情况下，我们在AMD台式机上运行了10线程的wrk。pipy和wrk版本如下：
+~~~bash
+[root@localhost conf]# pipy -v
+Version     : 0.90.0-18
+Commit      : d0ffc6f7613f8b6c4bf79461ea6b546eeb80b378
+Commit Date : Thu, 26 Jan 2023 09:36:30 +0800
+Host        : Linux-5.15.0-1031-azure x86_64
+OpenSSL     : OpenSSL 1.1.1q  5 Jul 2022
+Builtin GUI : No
+Samples     : No
+[root@localhost conf]# wrk -v
+wrk 4.2.0 [epoll] Copyright (C) 2012 Will Glozer
+Usage: wrk <options> <url>                            
+  Options:                                            
+    -c, --connections <N>  Connections to keep open   
+    -d, --duration    <T>  Duration of test           
+    -t, --threads     <N>  Number of threads to use   
+                                                      
+    -s, --script      <S>  Load Lua script file       
+    -H, --header      <H>  Add header to request      
+        --latency          Print latency statistics   
+        --timeout     <T>  Socket/request timeout     
+    -v, --version          Print version details      
+                                                      
+  Numeric arguments may include a SI unit (1k, 1M, 1G)
+  Time arguments may include a time unit (2s, 2m, 2h)
 ~~~
