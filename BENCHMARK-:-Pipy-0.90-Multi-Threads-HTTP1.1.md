@@ -6,4 +6,110 @@ Pipy多线程的实现基于asio的线程库，同时采用Linux内核的port re
 
 这次的Benchmark测试里，我们主要关注pipy在多线程模式下随着线程数增加，pipy所能处理的HTTP1.1请求是否线性增长；以及在给定的硬件平台上，完成一百万TPS所需要的资源情况；以及在高负载基本HTTP1.1处理时候是否有明显的内存泄漏。
 
-这次测试所采用的硬件，最开始我们选择了一台单处理Intel Xeon Gold 6144的服务器。这是2017年推出的当时高端处理器，具有8核心16线程，24M缓存。我们采购这种二手服务器做测试主要是成本原因。我们测试从pipy 一个线程、二个线程、四个线程、八个线程、十二个线程逐渐递加的模式。压测软件我们采用了[wrk](https://github.com/wg/wrk)。在开始阶段，我们在同一台服务器运行pipy和wrk；但是在12个线程的测试中，我们需要在另外一台AMD Ryzen5 5600G台式机上运行wrk，pipy所在的Intel服务器和wrk所在的AMD台式机之间采用10G光纤连接。
+这次测试所采用的硬件，最开始我们选择了一台单处理Intel Xeon Gold 6144的服务器。这是2017年推出的当时高端处理器，具有8核心16线程，24M缓存。我们采购这种二手服务器做测试主要是成本原因。我们测试从pipy 一个线程、二个线程、四个线程、八个线程、十二个线程逐渐递加的模式。压测软件我们采用了[wrk](https://github.com/wg/wrk)。在开始阶段，我们在同一台服务器运行pipy和wrk；但是在12个线程的测试中，我们需要在另外一台AMD Ryzen5 5600G台式机上运行wrk，pipy所在的Intel服务器和wrk所在的AMD台式机之间采用10G光纤连接。这次是最基础的HTTP1.1协议解析和网络IO处理的测试，因此对内存要求不高。Intel服务器配置了32G内存，AMD台式机配置了64G内存，但是实际测试用到的内存非常少。HTTP1.1是细节非常多的协议，是目前互联网上使用最广泛的协议。这次测试是基本的测试，pipy通过PipyJS直接返回“hi“，类似helloworld的测试；这次测试并不包含复杂的场景；更多的复杂场景可以以此为基础扩展。
+
+# 测试硬件规格
+
+运行pipy的服务器：
+
+~~~bash
+[root@localhost ~]# lscpu
+Architecture:          x86_64
+CPU op-mode(s):        32-bit, 64-bit
+Byte Order:            Little Endian
+CPU(s):                16
+On-line CPU(s) list:   0-15
+Thread(s) per core:    2
+Core(s) per socket:    8
+Socket(s):             1
+NUMA node(s):          1
+Vendor ID:             GenuineIntel
+CPU family:            6
+Model:                 85
+Model name:            Intel(R) Xeon(R) Gold 6144 CPU @ 3.50GHz
+Stepping:              4
+CPU MHz:               3500.000
+BogoMIPS:              7000.00
+Virtualization:        VT-x
+L1d cache:             32K
+L1i cache:             32K
+L2 cache:              1024K
+L3 cache:              25344K
+NUMA node0 CPU(s):     0-15
+Flags:                 fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf eagerfpu pni pclmulqdq dtes64 ds_cpl vmx smx est tm2 ssse3 fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch epb cat_l3 cdp_l3 intel_pt tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm mpx rdt_a avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts hwp_epp
+[root@localhost ~]# free
+              total        used        free      shared  buff/cache   available
+Mem:       32253728      839788    22518024       17416     8895916    30993832
+Swap:      16252924           0    16252924
+~~~
+
+在12线程时候，运行wrk的AMD态势机：
+~~~bash
+root@pve8:~# lscpu
+Architecture:                    x86_64
+CPU op-mode(s):                  32-bit, 64-bit
+Byte Order:                      Little Endian
+Address sizes:                   48 bits physical, 48 bits virtual
+CPU(s):                          12
+On-line CPU(s) list:             0-11
+Thread(s) per core:              2
+Core(s) per socket:              6
+Socket(s):                       1
+NUMA node(s):                    1
+Vendor ID:                       AuthenticAMD
+CPU family:                      25
+Model:                           80
+Model name:                      AMD Ryzen 5 5600G with Radeon Graphics
+Stepping:                        0
+Frequency boost:                 enabled
+CPU MHz:                         782.422
+CPU max MHz:                     4463.6709
+CPU min MHz:                     1400.0000
+BogoMIPS:                        7785.53
+Virtualization:                  AMD-V
+L1d cache:                       192 KiB
+L1i cache:                       192 KiB
+L2 cache:                        3 MiB
+L3 cache:                        16 MiB
+NUMA node0 CPU(s):               0-11
+Vulnerability Itlb multihit:     Not affected
+Vulnerability L1tf:              Not affected
+Vulnerability Mds:               Not affected
+Vulnerability Meltdown:          Not affected
+Vulnerability Spec store bypass: Mitigation; Speculative Store Bypass disabled via prctl and seccom
+                                 p
+Vulnerability Spectre v1:        Mitigation; usercopy/swapgs barriers and __user pointer sanitizati
+                                 on
+Vulnerability Spectre v2:        Mitigation; Full AMD retpoline, IBPB conditional, IBRS_FW, STIBP a
+                                 lways-on, RSB filling
+Vulnerability Srbds:             Not affected
+Vulnerability Tsx async abort:   Not affected
+Flags:                           fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat 
+                                 pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe
+                                 1gb rdtscp lm constant_tsc rep_good nopl nonstop_tsc cpuid extd_ap
+                                 icid aperfmperf pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2
+                                  movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm ext
+                                 apic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skini
+                                 t wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx
+                                  cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgs
+                                 base bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap cl
+                                 flushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_oc
+                                 cup_llc cqm_mbm_total cqm_mbm_local clzero irperf xsaveerptr rdpru
+                                  wbnoinvd arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean fl
+                                 ushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmlo
+                                 ad vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_
+                                 recov succor smca fsrm
+root@pve8:~# free
+               total        used        free      shared  buff/cache   available
+Mem:        61615912    48749632     5226164       59712     7640116    12094084
+Swap:        8388604       54016     8334588
+~~~
+
+在做12线程测试的时候，Intel服务器和AMD台式机之间采用10G光纤连接，他们之间的ping值是：
+~~~bash
+root@pve8:~# ping 10.10.6.1
+PING 10.10.6.1 (10.10.6.1) 56(84) bytes of data.
+64 bytes from 10.10.6.1: icmp_seq=1 ttl=64 time=0.084 ms
+64 bytes from 10.10.6.1: icmp_seq=2 ttl=64 time=0.093 ms
+64 bytes from 10.10.6.1: icmp_seq=3 ttl=64 time=0.094 ms
+~~~
