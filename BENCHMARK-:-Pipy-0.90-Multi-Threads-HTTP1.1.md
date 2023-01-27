@@ -185,3 +185,23 @@ max user processes              (-u) 120116
 virtual memory          (kbytes, -v) unlimited
 file locks                      (-x) unlimited
 ~~~
+
+测试中我没有做numa绑定，在另外的测试中我们观察到numa绑定对性能有益，在特定的CPU上甚至能提高性能接近30%。
+~~~bash
+[root@localhost conf]# numastat
+                           node0
+numa_hit                46354014
+numa_miss                      0
+numa_foreign                   0
+interleave_hit             30100
+local_node              46354014
+other_node                     0
+[root@localhost conf]# numactl --hardware
+available: 1 nodes (0)
+node 0 cpus: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+node 0 size: 32304 MB
+node 0 free: 21986 MB
+node distances:
+node   0 
+  0:  10 
+~~~
