@@ -284,7 +284,7 @@ KiB Swap: 16252924 total, 16252924 free,        0 used. 31020088 avail Mem
  93892 root      20   0  187816   3852   1320 S  83.4  0.0   0:09.05 wrk     
 ~~~
 
-## TC1 : 2 Threads
+## TC2 : 2 Threads
 
 ~~~bash
 [root@localhost ~]# wrk -c200 -t2 -d30 http://localhost:8080/ --latency
@@ -767,7 +767,7 @@ KiB Swap: 16252924 total, 16252924 free,        0 used. 31007172 avail Mem
 
 ## TC7 ： 16 Threads
 
-最后我们把pipy的线程数设置成CPU最大线程数。从TC6我们知道，wrk所在的AMD主机已经接近性能极限，但是我们还是试下更极限的测试～
+最后我们把pipy的线程数设置成CPU最大线程数。从TC6我们知道，wrk所在的AMD主机已经接近性能极限，但是我们还是试下更极限的测试～结果是在wrk主机负载饱和时，pipy的吞吐量稳定在130万RPS之上。
 
 ~~~bash
 root@pve8:~# wrk -c1600 -t10 -d20 http://10.10.6.1:8080/ --latency
@@ -842,3 +842,11 @@ KiB Swap: 16252924 total, 16252924 free,        0 used. 30987524 avail Mem
    PID USER      PR  NI    VIRT    RES    SHR S  %CPU %MEM     TIME+ COMMAND                                    
  94055 root      20   0 1263272  46092   3064 S  1531  0.1  18:29.62 pipy9    
 ~~~
+
+# 总结
+
+这是一个简单的HTTP1.1 benchmark测试，从测试结果我们可以看到如下结论：
+* 随着pipy线程数的增加，吞吐量RPS接近线性的增长
+* 在给定的Intel处理器环境下，pipy在8线程时候出现100万RPS的测试结果；并在10线程时候稳定在100万RPS以上
+* 在整个测试过程中，wrk所记录的P50、P75、P90、P99的数据分布稳定，而且波动较小，几乎没有观测到长尾现象
+* 在整个测试过程中，pipy所占用的内存稳定，基本可以判断在测试中无内存泄漏
