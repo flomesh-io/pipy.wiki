@@ -765,7 +765,7 @@ KiB Swap: 16252924 total, 16252924 free,        0 used. 31007172 avail Mem
  94036 root      20   0  968212  26276   3060 S  1172  0.1   3:00.04 pipy9            
 ~~~
 
-## TC7 ： 16 Threads
+## TC7 ：16 Threads
 
 最后我们把pipy的线程数设置成CPU最大线程数。从TC6我们知道，wrk所在的AMD主机已经接近性能极限，但是我们还是试下更极限的测试～结果是在wrk主机负载饱和时，pipy的吞吐量稳定在130万RPS之上。
 
